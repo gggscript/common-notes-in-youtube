@@ -68,8 +68,8 @@ private val YOUTUBE = Compatibility(
     apkFileType = ApkFileType.APK_REQUIRED,
     appIconColor = 0xFF0033,
     // This patch only touches code of the official patches, so it works with any version they support.
-    // Don't name a version here as well. Morphe Manager then ignores the null, and silently leaves this
-    // patch out for every other version.
+    // Don't name a version here as well. Morphe Manager then ignores the null, and doesn't tick this
+    // patch by default for any other version.
     targets = listOf(AppTarget(version = null)),
 )
 
