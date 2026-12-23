@@ -67,11 +67,10 @@ private val YOUTUBE = Compatibility(
     packageName = "com.google.android.youtube",
     apkFileType = ApkFileType.APK_REQUIRED,
     appIconColor = 0xFF0033,
-    targets = listOf(
-        AppTarget(version = "21.35.448", minSdk = 29),
-        // This patch only touches code of the official patches, so any version they support should work.
-        AppTarget(version = null, isExperimental = true),
-    ),
+    // This patch only touches code of the official patches, so it works with any version they support.
+    // Don't name a version here as well. Morphe Manager then ignores the null, and silently leaves this
+    // patch out for every other version.
+    targets = listOf(AppTarget(version = null)),
 )
 
 @Suppress("unused")

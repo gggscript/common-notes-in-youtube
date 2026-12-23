@@ -43,7 +43,7 @@ If you already use Morphe, start with step 2.
 | --- | --- | --- | --- |
 | <img src=".github/assets/install-expert-mode.png" alt="Expert mode turned on in the settings of Morphe" width="200"> | <img src=".github/assets/install-add-source.png" alt="Morphe asks whether to add this patch source" width="200"> | <img src=".github/assets/install-youtube-version.png" alt="Morphe offers to help find the YouTube APK, version 21.35.448" width="200"> | <img src=".github/assets/install-select-patch.png" alt="Common Notes is ticked in the list of patches" width="200"> |
 
-Tested with YouTube 21.35.448 and Morphe patches 2.7.0.
+Works with the YouTube versions that Morphe supports. Tested with YouTube 21.35.448 (Morphe patches 2.7.0) and 21.50.524 (2.8.0-dev.3).
 
 The dots need the SponsorBlock patch.
 
