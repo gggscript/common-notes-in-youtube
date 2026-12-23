@@ -6,6 +6,8 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.URLEncoder;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -87,7 +89,8 @@ final class Api {
 
     /** @return The visible notes of a video in timeline order, with the reader's votes. */
     static List<Note> notes(String itemId) throws IOException, JSONException {
-        JSONArray rows = select("everything_notes?select=id,note,p_helpful,"
+        JSONArray rows = select("everything_notes?select=id,note,p_helpful,created_at,author_id,"
+                + "helpful_count,somewhat_helpful_count,not_helpful_count,"
                 + "claim:everything_claims!inner(item_id,claim,context_quote,updated_quote,start_seconds,end_seconds),"
                 + "sources:everything_note_sources(url,sort_order)"
                 + "&claim.item_id=eq." + itemId + "&status=neq.hidden&order=created_at,id&limit=" + PAGE_SIZE);
@@ -98,7 +101,7 @@ final class Api {
         } catch (IOException | JSONException ex) {
             Log.error("could not load the reader's votes", ex);
         }
-        for (Note note : notes) note.vote = votes.get(note.id);
+        for (Note note : notes) note.vote = note.countedVote = votes.get(note.id);
         return notes;
     }
 
@@ -110,18 +113,48 @@ final class Api {
             // The video no longer says what the note answers.
             if (!claim.isNull("updated_quote")) continue;
 
+            List<String> sources = sources(row.optJSONArray("sources"));
+            String note = withoutLinksAtEnd(row.getString("note").trim(), sources);
             String quote = text(claim, "context_quote");
             notes.add(new Note(
                     row.getString("id"),
-                    cut(row.getString("note").trim()),
+                    cut(note),
                     cut(quote.isEmpty() ? text(claim, "claim") : quote).replaceAll("\\s+", " ").trim(),
-                    sources(row.optJSONArray("sources")),
+                    sources,
                     row.optDouble("p_helpful", 0.35),
                     claim.optLong("start_seconds", -1),
-                    claim.optLong("end_seconds", -1)));
+                    claim.optLong("end_seconds", -1),
+                    new int[]{
+                            // The author's own vote is cast automatically.
+                            row.optInt("helpful_count") - (row.isNull("author_id") ? 0 : 1),
+                            row.optInt("somewhat_helpful_count"),
+                            row.optInt("not_helpful_count")},
+                    timeMs(text(row, "created_at"))));
         }
         notes.sort(Comparator.comparingLong(note -> note.startMs));
         return notes;
+    }
+
+    /** Some notes name their sources at the end of the text instead. Moves those to the sources. */
+    private static String withoutLinksAtEnd(String text, List<String> sources) {
+        while (true) {
+            int start = text.length();
+            while (start > 0 && !Character.isWhitespace(text.charAt(start - 1))) start--;
+            String word = text.substring(start);
+            // A note that is nothing but a link stays as it is.
+            if (start == 0 || !word.matches("https?://.+")) return text;
+            if (!sources.contains(word)) sources.add(0, word);
+            text = text.substring(0, start).trim();
+        }
+    }
+
+    /** @return Now if the time can't be read, so that the note counts as new. */
+    private static long timeMs(String time) {
+        try {
+            return OffsetDateTime.parse(time).toInstant().toEpochMilli();
+        } catch (DateTimeParseException ex) {
+            return System.currentTimeMillis();
+        }
     }
 
     private static String cut(String text) {

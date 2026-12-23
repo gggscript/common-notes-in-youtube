@@ -113,7 +113,8 @@ final class NotePopup extends FrameLayout implements ViewTreeObserver.OnPreDrawL
         if (fullscreen) {
             params.gravity = Gravity.BOTTOM | Gravity.START;
             params.setMarginStart(Math.round(32 * dp));
-            params.bottomMargin = Math.round(80 * dp);
+            // Just above the time and the chapter, which show with the controls.
+            params.bottomMargin = Math.round(120 * dp);
             params.topMargin = margin;
         } else {
             params.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;

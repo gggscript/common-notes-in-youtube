@@ -15,7 +15,7 @@ public class PopupScheduleTest {
 
     private static Note note(String id, long start, long end, double probabilityHelpful) {
         return new Note(id, String.join("", Collections.nCopies(100, "x")), "", Collections.emptyList(),
-                probabilityHelpful, start, end);
+                probabilityHelpful, start, end, new int[3], 0);
     }
 
     private static Note note(String id, long start, long end) {

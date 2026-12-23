@@ -4,7 +4,7 @@ Crowd-rated corrections in the YouTube Android app.
 
 [Common Notes](https://commonnotes.net) is like Twitter's [Community Notes](https://communitynotes.x.com/guide/en/about/introduction), but for all websites. [Morphe](https://morphe.software) modifies the YouTube app on Android (like ReVanced). This is an unofficial patch that you can install with Morphe that adds support for Common Notes.
 
-<img src=".github/assets/fullscreen.jpg" alt="A note over a fullscreen video" width="800">
+<img src=".github/assets/fullscreen.jpg" alt="A note about Huawei's chips pops up in a fullscreen interview with Jensen Huang" width="800">
 
 ## What you get
 
@@ -19,7 +19,7 @@ A button in the player. The small badge on it tells you about the video, here th
 | a number | It has that many notes | read them |
 | ✓ | It was checked and needs no notes | |
 
-While you watch, each note pops up when the video gets to it. You can swipe it away. Blue dots on the seekbar show where the notes are.
+While you watch, each note pops up when the video gets to it. You can swipe it away. Dots on the seekbar show where the notes are, green for notes rated helpful and blue for notes that still need ratings.
 
 The button opens a list of all notes. Tap a time to jump there, and tell others whether a note helped you:
 
@@ -45,7 +45,7 @@ If you already use Morphe, start with step 2.
 
 Tested with YouTube 21.35.448 and Morphe patches 2.7.0.
 
-The blue dots need the SponsorBlock patch.
+The dots need the SponsorBlock patch.
 
 To turn off the pop-ups or the dots, open the YouTube settings and go to Morphe > Common Notes.
 

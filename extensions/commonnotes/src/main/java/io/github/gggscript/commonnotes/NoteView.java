@@ -103,7 +103,9 @@ final class NoteView extends LinearLayout {
             Integer vote = VOTES[i];
             TextView button = text(VOTE_LABELS[i], 13, colors.text);
             button.setGravity(Gravity.CENTER);
-            button.setPadding(dp(14), 0, dp(14), 0);
+            // Leaves room for a count of one digit, so that the buttons don't move when it appears.
+            button.setPadding(dp(6), 0, dp(6), 0);
+            button.setMinWidth((int) Math.ceil(button.getPaint().measureText(VOTE_LABELS[i])) + dp(28));
             button.setOnClickListener(view ->
                     CommonNotes.vote(note, vote.equals(note.vote) ? null : vote, this::showVote));
             LayoutParams params = new LayoutParams(LayoutParams.WRAP_CONTENT, dp(36));
@@ -118,6 +120,8 @@ final class NoteView extends LinearLayout {
     private void showVote() {
         for (int i = 0; i < VOTES.length; i++) {
             boolean selected = note.vote != null && note.vote == VOTES[i];
+            int count = note.showsVotes() ? note.votes(VOTES[i]) : 0;
+            voteButtons[i].setText(count == 0 ? VOTE_LABELS[i] : VOTE_LABELS[i] + " " + count);
             voteButtons[i].setSelected(selected);
             voteButtons[i].setBackground(ripple(selected ? Colors.withAlpha(VOTE_COLORS[i], 0x66) : colors.faint));
         }
