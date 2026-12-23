@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/gggscript/common-notes-in-youtube/compare/v1.0.1...v1.1.0) (2026-12-23)
+
+### ✨ New Features
+
+* Show how many readers rated a note ([b1ac03c](https://github.com/gggscript/common-notes-in-youtube/commit/b1ac03c8006c4b4b5aec221dd7bb9497afd0f6b9))
+
 ## [1.0.1](https://github.com/gggscript/common-notes-in-youtube/compare/v1.0.0...v1.0.1) (2026-12-23)
 
 ### 🐛 Bug Fixes
