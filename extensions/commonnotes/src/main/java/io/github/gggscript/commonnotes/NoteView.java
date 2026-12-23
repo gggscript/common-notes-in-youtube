@@ -57,7 +57,7 @@ final class NoteView extends LinearLayout {
         TextView time = text(formatTime(note.startMs), 14, colors.link);
         time.setTypeface(Typeface.DEFAULT_BOLD);
         time.setGravity(Gravity.CENTER_VERTICAL);
-        time.setMinHeight(dp(40));
+        time.setMinHeight(dp(36));
         time.setMinWidth(dp(56));
         time.setLayoutParams(new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         time.setContentDescription("Play from " + formatTime(note.startMs));

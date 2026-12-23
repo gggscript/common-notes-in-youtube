@@ -14,6 +14,7 @@ final class Colors {
     final int text;
     final int secondaryText;
     final int faint;
+    final int divider;
     final int link;
 
     private Colors(int background, int text) {
@@ -21,6 +22,7 @@ final class Colors {
         this.text = text;
         secondaryText = withAlpha(text, 0xB3);
         faint = withAlpha(text, 0x1F);
+        divider = withAlpha(text, 0x33);
         link = Color.luminance(background) < 0.5f ? 0xFF7CB4FF : 0xFF065FD4;
     }
 

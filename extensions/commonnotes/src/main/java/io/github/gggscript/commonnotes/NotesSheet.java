@@ -2,6 +2,8 @@ package io.github.gggscript.commonnotes;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -38,6 +40,8 @@ final class NotesSheet {
 
         LinearLayout list = new LinearLayout(activity);
         list.setOrientation(LinearLayout.VERTICAL);
+        list.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
+        list.setDividerDrawable(divider(colors, Math.max(1, Math.round(dp))));
         if (progress.kind != Progress.Kind.DONE) list.addView(status(activity, progress, colors, dialog));
 
         long videoMs = VideoInformation.getVideoTime();
@@ -47,10 +51,9 @@ final class NotesSheet {
                 dialog.dismiss();
                 VideoInformation.seekTo(note.startMs);
             });
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.bottomMargin = Math.round(20 * dp);
-            list.addView(view, params);
+            // The time brings space of its own, so the text is as far from the divider above as the buttons from the one below.
+            view.setPadding(0, Math.round((note.hasTime() ? 5 : 18) * dp), 0, Math.round(18 * dp));
+            list.addView(view);
             if (note.startMs <= videoMs) current = view;
         }
 
@@ -61,6 +64,13 @@ final class NotesSheet {
         }
         open = new WeakReference<>(dialog);
         dialog.show();
+    }
+
+    private static Drawable divider(Colors colors, int height) {
+        GradientDrawable line = new GradientDrawable();
+        line.setColor(colors.divider);
+        line.setSize(0, height);
+        return line;
     }
 
     /** Notes can exist before the whole video was checked. */

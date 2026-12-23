@@ -8,7 +8,7 @@ This is a patch for [Morphe](https://morphe.software). It is unofficial.
 
 ## What you get
 
-A button in the player. The small badge on it tells you about the video, here that it has 6 notes:
+A button in the player. The small badge on it tells you about the video, here that it has 4 notes:
 
 <img src=".github/assets/button.jpg" alt="The button in the bottom right of the player" width="400">
 
