@@ -1,8 +1,8 @@
 # Common Notes in YouTube
 
-Shows notes from [commonnotes.net](https://commonnotes.net) in the YouTube app on Android, and lets you request notes on a video.
+Crowd-rated corrections in the YouTube Android app.
 
-This is a patch for [Morphe](https://morphe.software). It is unofficial.
+[Common Notes](https://commonnotes.net) is like Twitter's [Community Notes](https://communitynotes.x.com/guide/en/about/introduction), but for all websites. [Morphe](https://morphe.software) modifies the YouTube app on Android (like ReVanced). This is an unofficial patch that you can install with Morphe that adds support for Common Notes.
 
 <img src=".github/assets/fullscreen.jpg" alt="A note over a fullscreen video" width="800">
 
@@ -27,10 +27,23 @@ The button opens a list of all notes. Tap a time to jump there, and tell others 
 
 ## Install
 
-1. On your phone, add this repo to Morphe Manager:
+If you already use Morphe, start with step 2.
+
+1. Download [Morphe](https://morphe.software) on your Android phone and install it.
+2. In Morphe, open Settings and turn on **Expert mode**. Without it, Morphe can't combine this patch with the official ones.
+3. Tap this button on your phone, then **Add**:
 
    <a href="https://morphe.software/add-source?github=gggscript/common-notes-in-youtube"><img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48"></a>
-2. Patch YouTube with "Common Notes" and the official Morphe patches. Tested with YouTube 21.35.448 and Morphe patches 2.7.0.
+4. In Morphe, tap **YouTube**, then **Yes, help me find it**. Morphe shows you how to download the original YouTube app. Don't install that file, just select it in Morphe.
+5. Check that **Common Notes** is ticked. If you have patched YouTube before, you need to tick it yourself. Tap **Patch**, then **Proceed anyway**.
+6. Tap **Install**. You get a second YouTube app next to the normal one.
+7. Open it. The first time, it sends you to the download page of [MicroG](https://morphe.software/microg). Install that too, so that you can sign in.
+
+| Step 2 | Step 3 | Step 4 | Step 5 |
+| --- | --- | --- | --- |
+| <img src=".github/assets/install-expert-mode.png" alt="Expert mode turned on in the settings of Morphe" width="200"> | <img src=".github/assets/install-add-source.png" alt="Morphe asks whether to add this patch source" width="200"> | <img src=".github/assets/install-youtube-version.png" alt="Morphe offers to help find the YouTube APK, version 21.35.448" width="200"> | <img src=".github/assets/install-select-patch.png" alt="Common Notes is ticked in the list of patches" width="200"> |
+
+Tested with YouTube 21.35.448 and Morphe patches 2.7.0.
 
 The blue dots need the SponsorBlock patch.
 
