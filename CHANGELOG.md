@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/gggscript/common-notes-in-youtube/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* Support every YouTube version that Morphe supports ([2538fc1](https://github.com/gggscript/common-notes-in-youtube/commit/2538fc15bbec8b638a771f0b518a8758d61341b5))
+
 ## [1.1.0](https://github.com/gggscript/common-notes-in-youtube/compare/v1.0.1...v1.1.0) (2026-12-23)
 
 ### ✨ New Features
